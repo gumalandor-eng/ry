@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>will you join project? 💘</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        }
+        
+        .font-handwriting {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            transform: rotate(45deg);
+            animation: floatUp 10s linear infinite;
+            bottom: -20px;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: -10px; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(45deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Button Shake Animation */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shake-hard {
+            animation: shake 0.5s;
+            animation-iteration-count: infinite;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* Pulse for Yes Button */
+        @keyframes pulse-heart {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        .btn-pulse {
+            animation: pulse-heart 2s infinite;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ec4899" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+        }
+
+        /* No Button Specific Styles */
+        #no-btn {
+            transition: all 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center custom-cursor relative selection:bg-pink-200">
+
+    <!-- Background Animation Container -->
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Card -->
+    <div id="main-card" class="glass-card relative z-10 p-8 md:p-12 rounded-3xl max-w-lg w-full mx-4 text-center transform transition-all duration-500 hover:scale-[1.01]">
+        
+        <!-- Header Image / Icon -->
+        <div class="mb-6 relative inline-block">
+            <div class="absolute inset-0 bg-pink-400 rounded-full blur-xl opacity-30 animate-pulse"></div>
+            <img src="https://image2url.com/r2/default/images/1772208366516-be48b87c-9c7e-4452-ae1d-c00b41bf3b43.jpg" 
+                 alt="Love Envelope" 
+                 class="w-32 h-32 object-cover rounded-full border-4 border-white shadow-lg relative z-10 mx-auto transform transition-transform hover:rotate-12">
+        </div>
+
+        <!-- Question -->
+        <h1 class="text-4xl md:text-5xl font-handwriting text-pink-600 mb-2 drop-shadow-sm">hey you!</h1>
+        <p class="text-gray-600 text-lg mb-8 font-light">I've been thinking...</p>
+        
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 leading-tight">
+            Will you join <span class="text-pink-500 font-handwriting">missile project</span>? 💖
+        </h2>
+
+        <!-- Buttons Container -->
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center relative h-24">
+            
+            <!-- YES Button -->
+            <button id="yes-btn" 
+                class="btn-pulse bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-bold py-4 px-10 rounded-full shadow-lg transform transition-all duration-300 hover:scale-110 hover:shadow-2xl focus:outline-none ring-4 ring-pink-200">
+                YES, OF COURSE! 💍
+            </button>
+
+            <!-- NO Button (The Troll) -->
+            <button id="no-btn" 
+                class="bg-white text-gray-400 border-2 border-gray-200 text-lg font-semibold py-3 px-8 rounded-full shadow-sm hover:bg-gray-50 relative">
+                No... 🙄
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <p class="mt-8 text-xs text-gray-400 font-medium tracking-widest uppercase">renz abando 💌</p>
+    </div>
+
+    <!-- Success Modal (Hidden by default) -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-500">
+        <div class="absolute inset-0 bg-pink-500/20 backdrop-blur-sm"></div>
+        <div class="bg-white p-8 rounded-3xl shadow-2xl transform scale-50 transition-transform duration-500 text-center max-w-md mx-4 border-4 border-pink-100">
+            <div class="text-6xl mb-4">🥰</div>
+            <h2 class="text-3xl font-handwriting text-pink-600 mb-2">Yay!</h2>
+            <p class="text-gray-700 text-lg mb-6">tama yang desisyun mo, meet up sa sta mesa ya!</p>
+            <div class="text-5xl animate-bounce">❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Background Hearts Generator ---
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 7 + 's'; // 7-10s
+            heart.style.opacity = Math.random();
+            heart.style.background = `rgba(255, ${Math.floor(Math.random() * 100 + 150)}, ${Math.floor(Math.random() * 100 + 150)}, 0.6)`;
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // --- 2. The "NO" Button Troll Logic ---
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainCard = document.getElementById('main-card');
+        
+        // Audio Context for funny sounds (optional, browser policy might block until interaction)
+        let audioCtx;
+        
+        function playFunnySound(type) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'squeak') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'boing') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(300, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.2);
+            }
+        }
+
+        // Helper to get random number
+        const random = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+        // Move the "No" button away on hover/click
+        function moveNoButton() {
+            // Get viewport dimensions
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            // Generate random position
+            let newX = random(20, maxX);
+            let newY = random(20, maxY);
+            
+            // Apply new position - make it fixed to escape container
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.zIndex = '1000';
+            
+            // Visual feedback
+            noBtn.classList.add('shake-hard');
+            noBtn.innerText = getRandomNoText();
+            noBtn.style.transform = `rotate(${random(-20, 20)}deg) scale(0.9)`;
+            
+            // Play sound
+            try {
+                playFunnySound(random(0,1) ? 'squeak' : 'boing');
+            } catch(e) {}
+
+            setTimeout(() => {
+                noBtn.classList.remove('shake-hard');
+            }, 500);
+        }
+
+        const noTexts = [
+            "kupal bakit? 🥺",
+            "sure kana ba! 🤔",
+            "sige na! 😣",
+            "Error 404: No found 😜",
+            "kupal sige na? 😏",
+            "payag kana! ✅",
+            "bakeettt! 🐌",
+            "oulol! 😂",
+            "pakyu! 🎯"
+        ];
+
+        function getRandomNoText() {
+            return noTexts[Math.floor(Math.random() * noTexts.length)];
+        }
+
+        // Event Listeners for the "No" button - TROLL MODE ACTIVATED
+        // Mouse hover - move away
+        noBtn.addEventListener('mouseover', moveNoButton);
+        
+        // Mouse enter - move away  
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        
+        // Click - move away and shrink
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+            
+            // Make the button smaller every time it's clicked
+            let currentScale = parseFloat(noBtn.getAttribute('data-scale') || '1');
+            currentScale -= 0.15;
+            if (currentScale < 0.1) currentScale = 0.1;
+            noBtn.setAttribute('data-scale', currentScale);
+            noBtn.style.transform = `scale(${currentScale}) rotate(${random(-30, 30)}deg)`;
+            
+            // Change text to something more desperate
+            if (currentScale < 0.5) {
+                noBtn.innerText = "I'm disappearing... 🥺";
+            }
+            if (currentScale < 0.2) {
+                noBtn.innerText = "Help! 🆘";
+            }
+        });
+
+        // --- 3. The "YES" Button Logic & Confetti ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = window.innerWidth / 2;
+                this.y = window.innerHeight / 2;
+                this.vx = (Math.random() - 0.5) * 20;
+                this.vy = (Math.random() - 0.5) * 20 - 5; // Upward bias
+                this.size = Math.random() * 10 + 5;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                this.gravity = 0.2;
+                this.drag = 0.96;
+                this.life = 100;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= this.drag;
+                this.vy *= this.drag;
+                this.rotation += this.rotationSpeed;
+                this.life--;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                // Draw heart shape for confetti
+                const s = this.size;
+                ctx.beginPath();
+                ctx.moveTo(0, -s/2);
+                ctx.bezierCurveTo(s/2, -s, s, -s/4, 0, s);
+                ctx.bezierCurveTo(-s, -s/4, -s/2, -s, 0, -s/2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.life <= 0) confettiParticles.splice(index, 1);
+            });
+            if (confettiParticles.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        function explodeConfetti() {
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push(new Particle());
+            }
+            animateConfetti();
+        }
+
+        yesBtn.addEventListener('click', () => {
+            // 1. Hide buttons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // 2. Change Card Content
+            mainCard.innerHTML = `
+                <div class="animate-bounce mb-4 text-6xl">🎉</div>
+                <h1 class="text-4xl font-handwriting text-pink-600 mb-4">I Knew It!</h1>
+                <p class="text-xl text-gray-700 mb-6">You are my Valentina now! 💕</p>
+                <div class="text-sm text-gray-500 mt-4">(Refresh to play again)</div>
+            `;
+            
+            // 3. Explode Confetti
+            explodeConfetti();
+            
+            // 4. Show Success Modal (overlay)
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.querySelector('div.transform').classList.remove('scale-50');
+            modal.querySelector('div.transform').classList.add('scale-100');
+            
+            // 5. Play victory sound
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                // Simple victory arpeggio
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C E G C
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.1 + 0.5);
+                    osc.start(audioCtx.currentTime + i * 0.1);
+                    osc.stop(audioCtx.currentTime + i * 0.1 + 0.5);
+                });
+            } catch(e) {}
+        });
+
+    </script>
+</body>
+</html>
